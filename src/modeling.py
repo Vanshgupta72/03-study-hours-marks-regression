@@ -58,7 +58,7 @@ def train_model(data_path=DEFAULT_DATA_PATH, model_path=MODEL_PATH,
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
     plot_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(final_model, model_path)
-    metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    metrics_path.write_text(json.dumps(metrics, indent=2, allow_nan=False), encoding="utf-8")
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.scatter(X_test[FEATURE], y_test, label="Actual (holdout)")
@@ -79,6 +79,9 @@ def train_model(data_path=DEFAULT_DATA_PATH, model_path=MODEL_PATH,
     return final_model, metrics
 
 def load_model(model_path=MODEL_PATH):
+    model_path = Path(model_path)
+    if not model_path.is_file():
+        raise FileNotFoundError(f"Trained model not found: {model_path}. Run `python train.py` first.")
     return joblib.load(model_path)
 
 def predict_marks(model, hours):
