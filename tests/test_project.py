@@ -44,6 +44,19 @@ class StudyHoursRegressionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 predict_marks(model, value)
 
+    def test_missing_model_has_actionable_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(FileNotFoundError, "Run"):
+                load_model(Path(tmp) / "missing.joblib")
+
+    def test_non_finite_model_output_is_rejected(self):
+        class InvalidModel:
+            def predict(self, frame):
+                return np.array([float("inf")])
+
+        with self.assertRaisesRegex(ValueError, "non-finite"):
+            predict_marks(InvalidModel(), 5)
+
     def test_dataset_validation_rejects_invalid_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "bad.csv"
