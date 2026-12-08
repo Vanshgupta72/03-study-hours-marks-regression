@@ -1,5 +1,7 @@
 # Study Hours vs Marks — Linear Regression
 
+[![CI](https://github.com/Vanshgupta72/03-study-hours-marks-regression/actions/workflows/ci.yml/badge.svg)](https://github.com/Vanshgupta72/03-study-hours-marks-regression/actions/workflows/ci.yml)
+
 A reproducible machine-learning project that estimates marks from study hours using **Linear Regression**.
 
 > **Dataset notice:** The original upload did not contain `Book1.csv`. This repository includes a small, clearly labelled illustrative sample dataset so the project can be executed immediately. Replace it with your own appropriately licensed data for meaningful analysis.
